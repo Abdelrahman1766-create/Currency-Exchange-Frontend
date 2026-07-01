@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(241, 245, 249, 0.88), rgba(248, 250, 252, 1) 38%),
+    #f8fafc;
+}
+
+html,
+body,
+#root,
+button,
+input,
+select,
+textarea,
+a {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
+}
+
+::selection {
+  background: rgba(20, 184, 166, 0.22);
+  color: #0f172a;
+}
+
+.dark ::selection {
+  background: rgba(45, 212, 191, 0.28);
+  color: #ffffff;
+}
+
+.dark body {
+  background:
+    linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(3, 7, 18, 1) 42%),
+    #030712;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-[calc(100%_-_2rem)] max-w-7xl px-0 py-6 sm:w-full sm:px-6 lg:px-8 lg:py-8;
+  }
+
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-950;
+  }
+
+  .surface-grid {
+    background-image:
+      linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .dark .surface-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  }
+}
